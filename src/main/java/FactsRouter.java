@@ -10,6 +10,7 @@ class FactsRouter {
 
     Response route(String method, String path, String body) throws SQLException {
         if (method.equals("GET") && path.equals("/facts/count")) {
+            System.out.println("count route hit");
             return new Response(200, new FactCount(database.countFacts()), null);
         }
         // The other routes are left out of this practice repository.
